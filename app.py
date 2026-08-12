@@ -1,11 +1,23 @@
+import os
+import sys
+
+# Add the repository root directory to sys.path to guarantee local modules are found
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 import streamlit as st
 import pandas as pd
 from PIL import Image
 import io
 
-from classifier import WasteClassifier
-from optimizer import optimize_collection_route
-from agent import WasteManagementAgent
+# Safe import for local modules
+try:
+    from classifier import WasteClassifier
+    from optimizer import optimize_collection_route
+    from agent import WasteManagementAgent
+except ImportError as e:
+    st.error(f"⚠️ **Module Loading Error:** {e}")
+    st.info("Ensure `classifier.py`, `optimizer.py`, and `agent.py` are present in the main root directory of your GitHub repository.")
+    st.stop()
 
 st.set_page_config(page_title="Smart Waste Ops Center", layout="wide")
 
